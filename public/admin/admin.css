@@ -1,0 +1,49 @@
+/* ธีมหลังบ้านให้เข้ากับเว็บ INKQI PRINTLAB */
+@font-face { font-family: 'Noto Sans Thai'; font-weight: 500; src: url('/fonts/noto-sans-thai-thai-500-normal.woff2') format('woff2'); unicode-range: U+0E01-0E5B; }
+@font-face { font-family: 'Noto Sans Thai'; font-weight: 600; src: url('/fonts/noto-sans-thai-thai-600-normal.woff2') format('woff2'); unicode-range: U+0E01-0E5B; }
+@font-face { font-family: 'Noto Sans Thai'; font-weight: 500; src: url('/fonts/noto-sans-thai-latin-500-normal.woff2') format('woff2'); unicode-range: U+0000-00FF; }
+@font-face { font-family: 'Noto Sans Thai'; font-weight: 600; src: url('/fonts/noto-sans-thai-latin-600-normal.woff2') format('woff2'); unicode-range: U+0000-00FF; }
+
+:root {
+  --brand-200: #f6e9fd;
+  --brand-400: #dbbdea;
+  --brand-500: #b27cce;
+  --brand-700: #9150b3;
+  --black: #231f20;
+}
+html, body, input, textarea, select, button, [class*="css-"] {
+  font-family: 'Noto Sans Thai', system-ui, sans-serif !important;
+}
+body { background: #fbf5fe !important; color: var(--black); }
+
+/* แถบบน */
+header[class*="AppHeader"] { border-bottom: 1px solid var(--brand-200); }
+a[class*="AppHeaderNavLink"], button[class*="AppHeaderButton"] { color: var(--neutral, #6d6a6e) !important; }
+a[class*="AppHeaderNavLink"][class*="buttonActive"] { color: var(--brand-700) !important; background: var(--brand-200) !important; border-radius: 104px !important; }
+a[class*="AppHeaderNavLink"] svg, a[class*="AppHeaderNavLink"] * { color: inherit; }
+
+/* ปุ่มหลัก */
+[class*="AppHeaderQuickNewButton"],
+[class*="CollectionTopNewButton"],
+button[class*="-primary"], a[class*="-primary"] {
+  background: var(--brand-500) !important;
+  color: #fff !important;
+  border-radius: 104px !important;
+}
+[class*="AppHeaderQuickNewButton"]:hover,
+[class*="CollectionTopNewButton"]:hover { background: var(--brand-700) !important; }
+
+/* แถบข้าง */
+[class*="SidebarContainer"] { border-radius: 24px !important; }
+a[class*="SidebarNavLink"] { border-radius: 16px; }
+a.sidebar-active {
+  background: var(--brand-200) !important;
+  color: var(--brand-700) !important;
+  border-left-color: var(--brand-500) !important;
+}
+
+/* ฟอร์ม */
+[class*="FieldLabel"] { background: var(--brand-200) !important; color: var(--brand-700) !important; border-radius: 8px 8px 0 0 !important; }
+[class*="FieldLabel"][class*="active"], [class*="FieldLabel"][class*="Active"] { background: var(--brand-500) !important; color: #fff !important; }
+input:focus, textarea:focus, select:focus { border-color: var(--brand-500) !important; box-shadow: 0 0 0 3px var(--brand-200) !important; outline: none !important; }
+a { color: var(--brand-700); }
