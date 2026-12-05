@@ -1,7 +1,7 @@
 {
   "banners": [
     {
-      "image": "https://pbs.twimg.com/profile_images/2095513097767424000/jZMbxAIw_400x400.jpg",
+      "image": "",
       "link": ""
     },
     {
@@ -25,10 +25,10 @@
       "name": "smolmeiji",
       "role": "co-creator",
       "description": "นี่คือข้อความจำลองที่สร้างขึ้นเพื่อใช้แทนเนื้อหาจริง เนื้อหานี้ไม่มีความหมายเชิงสาระ แต่ถูกออกแบบมาเพื่อให้สามารถทดสอบ",
-      "image": "",
-      "twitter": "https://x.com/",
-      "tiktok": "https://tiktok.com/",
-      "facebook": "https://facebook.com/"
+      "image": "https://pbs.twimg.com/profile_images/1994767712405581824/6JoM6P6Z_400x400.png",
+      "twitter": "https://x.com/smolmeiji",
+      "tiktok": "https://tiktok.com/smolmeiji",
+      "facebook": "https://facebook.com/smolmeiji"
     },
     {
       "name": "swheatz",
