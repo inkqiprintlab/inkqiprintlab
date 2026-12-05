@@ -1,9 +1,21 @@
 {
   "banners": [
-    { "image": "", "link": "" },
-    { "image": "", "link": "" },
-    { "image": "", "link": "" },
-    { "image": "", "link": "" }
+    {
+      "image": "https://pbs.twimg.com/profile_images/2095513097767424000/jZMbxAIw_400x400.jpg",
+      "link": "logo inkqi"
+    },
+    {
+      "image": "",
+      "link": ""
+    },
+    {
+      "image": "",
+      "link": ""
+    },
+    {
+      "image": "",
+      "link": ""
+    }
   ],
   "aboutTitle": "About Us",
   "aboutHighlight": "INKQI PRINTLAB",
@@ -33,9 +45,21 @@
   "acrylicOtherImage": "",
   "characterSectionTitle": "Our Character",
   "characters": [
-    { "name": "ตัวละคร 1", "image": "" },
-    { "name": "ตัวละคร 2", "image": "" },
-    { "name": "ตัวละคร 3", "image": "" },
-    { "name": "ตัวละคร 4", "image": "" }
+    {
+      "name": "ตัวละคร 1",
+      "image": ""
+    },
+    {
+      "name": "ตัวละคร 2",
+      "image": ""
+    },
+    {
+      "name": "ตัวละคร 3",
+      "image": ""
+    },
+    {
+      "name": "ตัวละคร 4",
+      "image": ""
+    }
   ]
 }
