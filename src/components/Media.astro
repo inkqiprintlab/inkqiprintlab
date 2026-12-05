@@ -1,0 +1,21 @@
+---
+/** Uploaded image, or the lavender dashed placeholder when none has been uploaded. */
+import Icon from './Icon.astro';
+interface Props {
+  src?: string;
+  alt?: string;
+  eager?: boolean;
+}
+const { src, alt = '', eager = false } = Astro.props;
+const has = !!(src && src.trim());
+---
+
+{
+  has ? (
+    <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  ) : (
+    <div class="ph" role="img" aria-label={alt ? `${alt} (ยังไม่มีรูป)` : 'ยังไม่มีรูป'}>
+      <Icon name="img" size={80} />
+    </div>
+  )
+}

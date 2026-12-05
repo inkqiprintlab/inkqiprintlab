@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import Socials from './Socials.astro';
+import { site, GROUPS } from '../lib/data';
+const logo = site.logo && site.logo.trim();
+---
+
+<footer class="footer">
+  <div class="wrap footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand">
+        {
+          logo ? (
+            <span class="footer__mark"><img src={logo} alt="" /></span>
+          ) : (
+            <div class="ph" aria-hidden="true"><Icon name="img" size={16} /></div>
+          )
+        }
+        <div>
+          <p class="footer__name">{site.brandName}</p>
+          <p class="footer__tag">{site.tagline}</p>
+        </div>
+      </div>
+      <div class="footer__cols">
+        <div class="footer__col">
+          <h3>บริการของเรา</h3>
+          <ul>
+            <li><a href="/services/paper-sticker/">{GROUPS['paper-sticker'].title}</a></li>
+            <li><a href="/services/acrylic-other/">{GROUPS['acrylic-other'].title}</a></li>
+          </ul>
+        </div>
+        <div class="footer__col">
+          <h3>โซเชียลมีเดีย</h3>
+          <Socials {...site.socials} />
+        </div>
+      </div>
+    </div>
+    <div class="footer__rule"></div>
+    <p class="footer__copy">{site.copyright}</p>
+  </div>
+</footer>

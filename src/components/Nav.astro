@@ -1,0 +1,71 @@
+---
+import Icon from './Icon.astro';
+import { site, GROUPS } from '../lib/data';
+
+interface Props {
+  current?: 'home' | 'services' | 'contact';
+}
+const { current } = Astro.props;
+const logo = site.logo && site.logo.trim();
+---
+
+<header class="nav">
+  <div class="wrap nav__inner">
+    <div class="nav__left">
+      <a class="nav__logo" href="/" aria-label={`${site.brandName} หน้าหลัก`}>
+        <span class="nav__logo-mark">{logo && <img src={logo} alt="" />}</span>
+      </a>
+      <nav class="nav__links" aria-label="เมนูหลัก">
+        <div class="nav__item">
+          <a class="nav__link" href="/" aria-current={current === 'home' ? 'page' : undefined}>หน้าหลัก</a>
+        </div>
+        <div class="nav__item">
+          <a class="nav__link" href="/#services" aria-current={current === 'services' ? 'page' : undefined}>บริการของเรา</a>
+          <div class="nav__sub">
+            <a href="/services/paper-sticker/">{GROUPS['paper-sticker'].title}</a>
+            <a href="/services/acrylic-other/">{GROUPS['acrylic-other'].title}</a>
+          </div>
+        </div>
+        <div class="nav__item">
+          <a class="nav__link" href="/contact/" aria-current={current === 'contact' ? 'page' : undefined}>ช่องทางติดต่อ</a>
+        </div>
+      </nav>
+    </div>
+    <a class="btn nav__cta" href={site.discordUrl} target="_blank" rel="noopener noreferrer">
+      <Icon name="discord" />
+      {site.navButtonText}
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel" aria-label="เปิดเมนู">
+      <span class="bars"></span>
+    </button>
+  </div>
+  <div class="nav__panel" id="nav-panel" data-open="false">
+    <a href="/" aria-current={current === 'home' ? 'page' : undefined}>หน้าหลัก</a>
+    <a href="/#services" aria-current={current === 'services' ? 'page' : undefined}>บริการของเรา</a>
+    <a class="nav__panel-sub" href="/services/paper-sticker/">{GROUPS['paper-sticker'].title}</a>
+    <a class="nav__panel-sub" href="/services/acrylic-other/">{GROUPS['acrylic-other'].title}</a>
+    <a href="/contact/" aria-current={current === 'contact' ? 'page' : undefined}>ช่องทางติดต่อ</a>
+    <a class="btn" href={site.discordUrl} target="_blank" rel="noopener noreferrer">
+      <Icon name="discord" />
+      {site.navButtonText}
+    </a>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.nav__toggle');
+  const panel = document.getElementById('nav-panel');
+  btn?.addEventListener('click', () => {
+    const open = panel?.getAttribute('data-open') !== 'true';
+    panel?.setAttribute('data-open', String(open));
+    btn.setAttribute('aria-expanded', String(open));
+    btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู');
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel?.getAttribute('data-open') === 'true') {
+      panel.setAttribute('data-open', 'false');
+      btn?.setAttribute('aria-expanded', 'false');
+      btn?.focus();
+    }
+  });
+</script>

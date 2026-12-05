@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import Media from '../components/Media.astro';
+import Icon from '../components/Icon.astro';
+import Socials from '../components/Socials.astro';
+import { home, GROUPS } from '../lib/data';
+
+const banners = home.banners?.length ? home.banners : [{ image: '', link: '' }];
+---
+
+<Base current="home">
+  <section class="banner" aria-roledescription="carousel" aria-label="แบนเนอร์" data-carousel>
+    {
+      banners.map((b, i) => {
+        const inner = <Media src={b.image} alt={`แบนเนอร์ ${i + 1}`} eager={i === 0} />;
+        return (
+          <div class="banner__slide" data-slide data-active={i === 0 ? 'true' : 'false'} role="group" aria-label={`${i + 1} จาก ${banners.length}`}>
+            {b.link && b.link.trim() ? <a href={b.link} style="display:block;width:100%;height:100%">{inner}</a> : inner}
+          </div>
+        );
+      })
+    }
+    {
+      banners.length > 1 && (
+        <div class="banner__dots">
+          {banners.map((_, i) => (
+            <button class="banner__dot" type="button" data-dot aria-label={`ไปที่แบนเนอร์ ${i + 1}`} aria-current={i === 0 ? 'true' : 'false'} />
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  <section class="wrap section" style="padding-top:var(--section-gap)" aria-labelledby="about-title">
+    <div class="about">
+      <div class="about__creators">
+        {
+          home.creators.map((c) => (
+            <article class="card creator">
+              <div>
+                <div class="creator__avatar"><Media src={c.image} alt={c.name} /></div>
+                <span class="tag">{c.role}</span>
+                <p class="creator__name">{c.name}</p>
+                <p class="creator__desc">{c.description}</p>
+              </div>
+              <Socials size={24} twitter={c.twitter} tiktok={c.tiktok} facebook={c.facebook} />
+              <img class="deco-bookmark" src="/deco-bookmark.svg" alt="" width="51" height="57" />
+            </article>
+          ))
+        }
+      </div>
+      <div class="about__text">
+        <h2 class="h-xl" id="about-title">{home.aboutTitle}</h2>
+        <p>
+          {home.aboutHighlight && <span class="hl">{home.aboutHighlight} </span>}{home.aboutText}
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="services" aria-labelledby="svc-title" style="scroll-margin-top:90px">
+    <h2 class="h-xl center" id="svc-title" style="margin-bottom:24px">{home.serviceSectionTitle}</h2>
+    <div class="svc-grid svc-grid--home">
+      <a class="svc-card" href="/services/paper-sticker/">
+        <div class="svc-card__img"><Media src={home.paperStickerImage} alt={GROUPS['paper-sticker'].title} /></div>
+        <div class="svc-card__label">{GROUPS['paper-sticker'].title}</div>
+      </a>
+      <a class="svc-card" href="/services/acrylic-other/">
+        <div class="svc-card__img"><Media src={home.acrylicOtherImage} alt={GROUPS['acrylic-other'].title} /></div>
+        <div class="svc-card__label">{GROUPS['acrylic-other'].title}</div>
+      </a>
+    </div>
+  </section>
+
+  {
+    home.characters && home.characters.length > 0 && (
+      <section class="wrap" aria-labelledby="char-title">
+        <h2 class="h-xl center" id="char-title">{home.characterSectionTitle}</h2>
+        <div class="char-grid">
+          {home.characters.map((c) => (
+            <figure class="char" style="margin:0">
+              <div class="media" style="border-radius:32px"><Media src={c.image} alt={c.name} /></div>
+              <figcaption>{c.name}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Base>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
+    const slides = [...root.querySelectorAll<HTMLElement>('[data-slide]')];
+    const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
+    if (slides.length < 2) return;
+    let i = 0;
+    let timer: number | undefined;
+    const show = (n: number) => {
+      i = (n + slides.length) % slides.length;
+      slides.forEach((s, k) => s.setAttribute('data-active', String(k === i)));
+      dots.forEach((d, k) => d.setAttribute('aria-current', String(k === i)));
+    };
+    const stop = () => window.clearInterval(timer);
+    const start = () => {
+      stop();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      timer = window.setInterval(() => show(i + 1), 5000);
+    };
+    dots.forEach((d, k) =>
+      d.addEventListener('click', () => {
+        show(k);
+        start();
+      })
+    );
+    root.addEventListener('mouseenter', stop);
+    root.addEventListener('mouseleave', start);
+    root.addEventListener('focusin', stop);
+    root.addEventListener('focusout', start);
+    start();
+  });
+</script>

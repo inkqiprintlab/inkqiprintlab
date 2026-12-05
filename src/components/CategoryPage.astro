@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Crumbs from './Crumbs.astro';
+import Media from './Media.astro';
+import { GROUPS, CATEGORIES, getServices, groupByType, type GroupKey } from '../lib/data';
+
+interface Props {
+  group: GroupKey;
+}
+const { group } = Astro.props;
+const info = GROUPS[group];
+const all = await getServices();
+const tabs = info.subs.map((key) => ({
+  key,
+  label: CATEGORIES[key].label,
+  types: groupByType(all.filter((s) => s.data.category === key)),
+}));
+---
+
+<Base title={info.title} current="services">
+  <Crumbs items={[{ label: 'บริการของเรา', href: '/#services' }, { label: info.title }]} />
+  <div class="wrap section" style="padding-top:0">
+    <div class="cat-head">
+      <h1 class="h-xl">{info.title}</h1>
+      <div class="tabs" role="tablist" aria-label="หมวดหมู่ย่อย">
+        {
+          tabs.map((t, i) => (
+            <button class="tab" role="tab" type="button" id={`tab-${t.key}`} data-tab={t.key} aria-controls={`panel-${t.key}`} aria-selected={i === 0 ? 'true' : 'false'}>
+              {t.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      tabs.map((t, i) => (
+        <div role="tabpanel" id={`panel-${t.key}`} aria-labelledby={`tab-${t.key}`} data-panel={t.key} hidden={i !== 0}>
+          {t.types.length === 0 && <p class="empty">ยังไม่มีบริการในหมวดนี้</p>}
+          {t.types.map((g) => (
+            <section class="type-block">
+              <h2 class="h-lg">{g.type}</h2>
+              <div class="svc-grid svc-grid--4">
+                {g.list.map((s) => (
+                  <a class="svc-card" href={`/services/${s.id}/`}>
+                    <div class="svc-card__img"><Media src={s.data.cardImage} alt={s.data.title} /></div>
+                    <div class="svc-card__label">{s.data.title}</div>
+                  </a>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</Base>
+
+<script>
+  const tabs = [...document.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+  const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+  const select = (key: string, focus = false) => {
+    tabs.forEach((t) => {
+      const on = t.dataset.tab === key;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (on && focus) t.focus();
+    });
+    panels.forEach((p) => (p.hidden = p.dataset.panel !== key));
+    history.replaceState(null, '', `#${key}`);
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => select(t.dataset.tab!));
+    t.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        const n = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        select(tabs[n].dataset.tab!, true);
+      }
+    });
+  });
+  const initial = location.hash.slice(1);
+  if (tabs.some((t) => t.dataset.tab === initial)) select(initial);
+</script>

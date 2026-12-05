@@ -1,0 +1,34 @@
+{
+  "brandName": "INKQI PRINTLAB",
+  "tagline": "ร้านรับพิมพ์งานและผลิตสินค้าสำหรับครีเอเตอร์",
+  "logo": "",
+  "navButtonText": "เข้าดิสคอร์ดเราเพื่อรับส่วนลด 10%",
+  "discordUrl": "https://discord.com/",
+  "lineUrl": "https://line.me/",
+  "orderUrl": "https://line.me/",
+  "orderButtonText": "สั่งผลิตทันที",
+  "contactButtonText": "ติดต่อผลิตกับแอดมิน",
+  "calculatorTitle": "การคำนวนราคาเบื้องต้น",
+  "calculatorDescription": "กรอกขนาด จำนวนชิ้น และราคาตามตาราง แล้วเลือกตัวเลือกที่ต้องการ ระบบจะคำนวณราคาให้เบื้องต้น ราคาจริงขึ้นอยู่กับการยืนยันจากแอดมิน",
+  "copyright": "© 2026 INKQI PRINTLAB All right reserved",
+  "socials": {
+    "facebook": "https://facebook.com/",
+    "twitter": "https://x.com/",
+    "tiktok": "https://tiktok.com/",
+    "line": "https://line.me/",
+    "email": "hello@inkqiprintlab.com"
+  },
+  "contact": {
+    "bannerImage": "",
+    "title": "ช่องทางติดต่อ",
+    "description": "นี่คือข้อความจำลองที่สร้างขึ้นเพื่อใช้แทนเนื้อหาจริง เนื้อหานี้ไม่มีความหมายเชิงสาระ แต่ถูกออกแบบมาเพื่อให้สามารถทดสอบการแสดงผล การจัดวาง และความสวยงามของงานออกแบบ โดยเฉพาะงานด้านเว็บไซต์ แอปพลิเคชัน หรือสิ่งพิมพ์ต่าง ๆ",
+    "discordTitle": "ดิสคอร์ดสำหรับสมาชิก",
+    "discordDescription": "นี่คือข้อความจำลองที่สร้างขึ้นเพื่อใช้แทนเนื้อหาจริง เนื้อหานี้ไม่มีความหมายเชิงสาระ แต่ถูกออกแบบมาเพื่อให้สามารถทดสอบ",
+    "discordButtonText": "เข้าร่วมดิสคอร์ด",
+    "discordImage": "",
+    "lineTitle": "LINE OA",
+    "lineDescription": "นี่คือข้อความจำลองที่สร้างขึ้นเพื่อใช้แทนเนื้อหาจริง เนื้อหานี้ไม่มีความหมายเชิงสาระ แต่ถูกออกแบบมาเพื่อให้สามารถทดสอบ",
+    "lineButtonText": "แอดไลน์ร้านเพื่อสอบถาม",
+    "lineImage": ""
+  }
+}

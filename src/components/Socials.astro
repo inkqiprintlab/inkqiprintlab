@@ -1,0 +1,32 @@
+---
+import Icon from './Icon.astro';
+interface Props {
+  size?: number;
+  facebook?: string;
+  twitter?: string;
+  tiktok?: string;
+  line?: string;
+  email?: string;
+  class?: string;
+}
+const { size = 24, facebook, twitter, tiktok, line, email, class: cls = '' } = Astro.props;
+const items = [
+  { icon: 'facebook', href: facebook, label: 'Facebook' },
+  { icon: 'twitter', href: twitter, label: 'X (Twitter)' },
+  { icon: 'tiktok', href: tiktok, label: 'TikTok' },
+  { icon: 'line', href: line, label: 'LINE' },
+  { icon: 'email', href: email ? `mailto:${email}` : '', label: 'อีเมล' },
+].filter((i) => i.href && i.href.trim());
+---
+
+{
+  items.length > 0 && (
+    <div class={`socials ${cls}`}>
+      {items.map((i) => (
+        <a href={i.href} aria-label={i.label} target={i.icon === 'email' ? undefined : '_blank'} rel="noopener noreferrer">
+          <Icon name={i.icon} size={size} />
+        </a>
+      ))}
+    </div>
+  )
+}

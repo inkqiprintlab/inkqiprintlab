@@ -1,0 +1,41 @@
+{
+  "banners": [
+    { "image": "", "link": "" },
+    { "image": "", "link": "" },
+    { "image": "", "link": "" },
+    { "image": "", "link": "" }
+  ],
+  "aboutTitle": "About Us",
+  "aboutHighlight": "INKQI PRINTLAB",
+  "aboutText": "เริ่มต้นจากความหลงใหลในงานออกแบบและความตั้งใจ ที่จะเปลี่ยนไอเดียให้กลายเป็นชิ้นงานจริง เราเชื่อว่าทุกผลงานมีเรื่องราวเป็นของตัวเอง และทุกไอเดียสมควรได้รับพื้นที่ในการเติบโต เราอยากเป็นส่วนหนึ่งในการสร้างสรรค์ผลงานของคุณ ไม่ว่าจะเป็นโปรเจกต์แรก สินค้าสะสมชิ้นโปรด หรือไอเดียที่อยากแบ่งปันให้คนอื่นได้เห็น เราพร้อมเติบโตและเรียนรู้ไปพร้อมกับทุกคนที่ร่วมเดินทางกับเรา",
+  "creators": [
+    {
+      "name": "smolmeiji",
+      "role": "co-creator",
+      "description": "นี่คือข้อความจำลองที่สร้างขึ้นเพื่อใช้แทนเนื้อหาจริง เนื้อหานี้ไม่มีความหมายเชิงสาระ แต่ถูกออกแบบมาเพื่อให้สามารถทดสอบ",
+      "image": "",
+      "twitter": "https://x.com/",
+      "tiktok": "https://tiktok.com/",
+      "facebook": "https://facebook.com/"
+    },
+    {
+      "name": "swheatz",
+      "role": "co-creator",
+      "description": "นี่คือข้อความจำลองที่สร้างขึ้นเพื่อใช้แทนเนื้อหาจริง เนื้อหานี้ไม่มีความหมายเชิงสาระ แต่ถูกออกแบบมาเพื่อให้สามารถทดสอบ",
+      "image": "",
+      "twitter": "https://x.com/",
+      "tiktok": "https://tiktok.com/",
+      "facebook": "https://facebook.com/"
+    }
+  ],
+  "serviceSectionTitle": "Our Service",
+  "paperStickerImage": "",
+  "acrylicOtherImage": "",
+  "characterSectionTitle": "Our Character",
+  "characters": [
+    { "name": "ตัวละคร 1", "image": "" },
+    { "name": "ตัวละคร 2", "image": "" },
+    { "name": "ตัวละคร 3", "image": "" },
+    { "name": "ตัวละคร 4", "image": "" }
+  ]
+}

@@ -1,0 +1,224 @@
+---
+import Base from '../../layouts/Base.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import Media from '../../components/Media.astro';
+import Icon from '../../components/Icon.astro';
+import { site, CATEGORIES, GROUPS, getServices } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const all = await getServices();
+  return all.map((s) => ({ params: { slug: s.id }, props: { service: s } }));
+}
+
+const { service } = Astro.props;
+const d = service.data;
+const group = CATEGORIES[d.category].group;
+const thumbs = [0, 1, 2, 3].map((i) => d.thumbs[i]);
+const hasOptions = d.materialGroups.length > 0 || d.extraGroups.length > 0;
+const blocks = [
+  { title: 'ตัวเลือกวัสดุ', key: 'm', groups: d.materialGroups },
+  { title: 'ตัวเลือกเสริม', key: 'e', groups: d.extraGroups },
+].filter((b) => b.groups.length > 0);
+---
+
+<Base title={d.title} current="services">
+  <Crumbs
+    items={[
+      { label: 'บริการของเรา', href: '/#services' },
+      { label: GROUPS[group].title, href: `/services/${group}/#${d.category}` },
+      { label: d.title },
+    ]}
+  />
+  <div class="wrap section" style="padding-top:0">
+    <h1 class="h-xl" style="margin-bottom:40px">{d.title}</h1>
+
+    <div class="gallery">
+      <div class="gallery__main">
+        <Media src={d.mainImage} alt={d.title} eager />
+        {
+          d.templateUrl && d.templateUrl.trim() && (
+            <a class="btn gallery__dl" href={d.templateUrl} download>
+              <Icon name="download" />
+              ดาวน์โหลดเทมเพลต
+            </a>
+          )
+        }
+      </div>
+      <div class="gallery__thumbs">
+        {thumbs.map((t, i) => <div class="media"><Media src={t} alt={`${d.title} รูปที่ ${i + 2}`} /></div>)}
+      </div>
+    </div>
+
+    <div class="price-table media"><Media src={d.priceTableImage} alt={`ตารางราคา ${d.title}`} /></div>
+
+    <div class={`buy ${hasOptions ? '' : 'buy--solo'}`} data-calc-root>
+      {
+        hasOptions && (
+          <div class="opts">
+            {blocks.map((b) => (
+              <section class="opts__block">
+                <h2 class="h-lg">{b.title}</h2>
+                {b.groups.map((g, gi) => (
+                  <div class="opts__group" data-group={`${b.key}${gi}`} data-mode={g.selection}>
+                    <h3 class="h-md">{g.name}</h3>
+                    <p class="opts__hint">{g.selection === 'single' ? 'เลือกได้ 1 อย่าง' : 'เลือกได้หลายอย่าง'}</p>
+                    <div class="opts__list">
+                      {g.options.map((o) => (
+                        <button
+                          class="opt"
+                          type="button"
+                          aria-pressed="false"
+                          data-opt
+                          data-name={o.name}
+                          data-price={o.price}
+                        >
+                          <span class="opt__img media"><Media src={o.image} alt="" /></span>
+                          <span class="opt__name">{o.name}</span>
+                          <span class="opt__price">{o.price > 0 ? `+${o.price} บาท` : 'ไม่มีค่าใช้จ่ายเพิ่ม'}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </section>
+            ))}
+          </div>
+        )
+      }
+
+      <aside class="side" aria-label="คำนวณราคา">
+        <div class="side__img media"><Media src={d.sideImage} alt="" /></div>
+
+        <section class="card calc" aria-labelledby="calc-title">
+          <img class="deco-bookmark" src="/deco-bookmark.svg" alt="" width="51" height="57" />
+          <div class="calc__head">
+            <h2 id="calc-title">{site.calculatorTitle}</h2>
+            <p>{site.calculatorDescription}</p>
+          </div>
+
+          <div class="calc__fields">
+            <div class="field">
+              <label for="c-size">{d.sizeLabel}</label>
+              <input class="input" id="c-size" type="text" list="c-sizes" placeholder="เช่น 10 x 10 ซม." autocomplete="off" />
+              {d.sizes.length > 0 && <datalist id="c-sizes">{d.sizes.map((s) => <option value={s} />)}</datalist>}
+            </div>
+            <div class="calc__row">
+              <div class="field">
+                <label for="c-qty">{d.qtyLabel}</label>
+                <input class="input" id="c-qty" type="number" inputmode="numeric" min="0" step="1" placeholder="0" />
+              </div>
+              <div class="field">
+                <label for="c-price">{d.priceLabel}</label>
+                <input class="input" id="c-price" type="number" inputmode="decimal" min="0" step="any" placeholder="0" />
+              </div>
+            </div>
+            <div class="field">
+              <span class="label" id="c-chips-label">ตัวเลือกที่คุณเลือก</span>
+              <div class="chips" id="c-chips" aria-labelledby="c-chips-label" aria-live="polite">
+                <span class="chips__empty" id="c-chips-empty">
+                  {hasOptions ? 'ยังไม่ได้เลือก กดเลือกจากตัวเลือกด้านซ้าย' : 'บริการนี้ไม่มีตัวเลือกเพิ่มเติม'}
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <div class="calc__result" aria-live="polite">
+            <p class="calc__per"><span id="c-per">—</span> บาท /ชิ้น</p>
+            <p class="calc__total" id="c-total"></p>
+          </div>
+        </section>
+
+        <div class="cta">
+          <a class="btn" href={site.orderUrl} target="_blank" rel="noopener noreferrer">{site.orderButtonText}</a>
+          <a class="btn btn--outline" href="/contact/">{site.contactButtonText}</a>
+        </div>
+      </aside>
+    </div>
+
+    {
+      d.requirements.length > 0 && (
+        <section class="reqs">
+          <h2 class="h-lg">ข้อกำหนด</h2>
+          {d.requirements.map((r) => (
+            <div class="reqs__item">
+              <h3 class="h-md">{r.heading}</h3>
+              <p>{r.body}</p>
+            </div>
+          ))}
+        </section>
+      )
+    }
+  </div>
+</Base>
+
+<script>
+  import { parseNum, compute, formatBaht } from '../../lib/calc';
+
+  const root = document.querySelector<HTMLElement>('[data-calc-root]')!;
+  const qtyEl = document.getElementById('c-qty') as HTMLInputElement;
+  const priceEl = document.getElementById('c-price') as HTMLInputElement;
+  const perEl = document.getElementById('c-per')!;
+  const totalEl = document.getElementById('c-total')!;
+  const chipsEl = document.getElementById('c-chips')!;
+  const emptyEl = document.getElementById('c-chips-empty')!;
+  const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-opt]')];
+
+  const isOn = (b: HTMLButtonElement) => b.getAttribute('aria-pressed') === 'true';
+  const setOn = (b: HTMLButtonElement, on: boolean) => b.setAttribute('aria-pressed', String(on));
+
+  function render() {
+    const selected = btns.filter(isOn);
+
+    // chips
+    chipsEl.querySelectorAll('.chip').forEach((c) => c.remove());
+    emptyEl.hidden = selected.length > 0;
+    selected.forEach((b) => {
+      const price = Number(b.dataset.price) || 0;
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'chip';
+      chip.setAttribute('aria-label', `เอา ${b.dataset.name} ออก`);
+      const x = document.createElement('span');
+      x.className = 'icon';
+      x.style.cssText = '--src:url(/icons/cross-s.svg);width:24px;height:24px';
+      x.setAttribute('aria-hidden', 'true');
+      const label = document.createElement('span');
+      label.textContent = price > 0 ? `${b.dataset.name} (+${formatBaht(price)})` : String(b.dataset.name);
+      chip.append(x, label);
+      chip.addEventListener('click', () => {
+        setOn(b, false);
+        render();
+      });
+      chipsEl.append(chip);
+    });
+
+    // numbers
+    const prices = selected.map((b) => Number(b.dataset.price) || 0);
+    const qty = parseNum(qtyEl.value);
+    const r = compute(parseNum(priceEl.value), qty, prices);
+    perEl.textContent = r.perPiece === null ? '—' : formatBaht(r.perPiece);
+    if (r.total !== null) {
+      totalEl.innerHTML = '';
+      totalEl.append(`รวม `);
+      const b = document.createElement('b');
+      b.textContent = `${formatBaht(r.total)} บาท`;
+      totalEl.append(b, ` สำหรับ ${formatBaht(qty!)} ชิ้น`);
+    } else {
+      totalEl.textContent = r.perPiece === null ? 'กรอกราคาตามตารางและจำนวนชิ้นเพื่อคำนวณ' : 'กรอกจำนวนชิ้นเพื่อดูราคารวม';
+    }
+  }
+
+  btns.forEach((b) =>
+    b.addEventListener('click', () => {
+      const group = b.closest<HTMLElement>('[data-group]')!;
+      const turnOn = !isOn(b);
+      if (turnOn && group.dataset.mode === 'single') {
+        group.querySelectorAll<HTMLButtonElement>('[data-opt]').forEach((o) => setOn(o, false));
+      }
+      setOn(b, turnOn);
+      render();
+    })
+  );
+  [qtyEl, priceEl].forEach((el) => el.addEventListener('input', render));
+  render();
+</script>
