@@ -1,0 +1,205 @@
+# ============================================================
+#  Decap CMS config : INKQI PRINTLAB
+#  *** แก้บรรทัด repo ด้านล่างเป็น "ชื่อ GitHub ของคุณ/ชื่อ repo" ก่อน deploy ***
+# ============================================================
+backend:
+  name: github
+  repo: inkqiprintlab/inkqiprintlab
+  branch: main
+
+# ใช้ทดสอบบนเครื่อง (npm run cms) ไม่มีผลบนเว็บจริง
+local_backend: true
+
+locale: th
+site_url: https://inkqiprintlab.com
+display_url: https://inkqiprintlab.com
+logo_url: /favicon.svg
+media_folder: public/uploads
+public_folder: /uploads
+
+# กลุ่มตัวเลือก (วัสดุ / เสริม) ใช้โครงสร้างเดียวกัน
+x-option-group-fields: &option_group_fields
+  - { label: "ชื่อกลุ่ม", name: name, widget: string, hint: "เช่น เนื้ออะคริลิก, พวงกุญแจ" }
+  - label: "วิธีเลือก"
+    name: selection
+    widget: select
+    default: single
+    options:
+      - { label: "เลือกได้ 1 อย่าง", value: single }
+      - { label: "เลือกได้หลายอย่าง", value: multiple }
+  - label: "ตัวเลือกในกลุ่ม"
+    name: options
+    widget: list
+    label_singular: "ตัวเลือก"
+    summary: "{{fields.name}} (+{{fields.price}} บาท)"
+    fields:
+      - { label: "ชื่อตัวเลือก", name: name, widget: string }
+      - { label: "ราคาที่บวกเพิ่ม (บาท / ชิ้น)", name: price, widget: number, value_type: float, min: 0, default: 0 }
+      - { label: "รูป (สี่เหลี่ยมจัตุรัส)", name: image, widget: image, required: false }
+
+collections:
+  # ---------- 1) หน้าหลัก + ตั้งค่า ----------
+  - name: pages
+    label: "หน้าหลัก และตั้งค่าเว็บ"
+    editor: { preview: false }
+    files:
+      - name: home
+        label: "หน้าหลัก"
+        file: src/content/home.json
+        fields:
+          - label: "แบนเนอร์ (แนะนำ 1962 x 960 px, png/jpg)"
+            name: banners
+            widget: list
+            label_singular: "แบนเนอร์"
+            summary: "แบนเนอร์ {{fields.link}}"
+            fields:
+              - { label: "รูปแบนเนอร์", name: image, widget: image, required: false }
+              - { label: "ลิงก์เมื่อกด (ไม่บังคับ)", name: link, widget: string, required: false }
+          - { label: "หัวข้อ About", name: aboutTitle, widget: string }
+          - { label: "ชื่อร้านที่เน้นสีม่วงต้นข้อความ", name: aboutHighlight, widget: string, required: false }
+          - { label: "ข้อความ About", name: aboutText, widget: text }
+          - label: "ผู้ร่วมสร้าง (การ์ดข้าง About)"
+            name: creators
+            widget: list
+            label_singular: "ผู้ร่วมสร้าง"
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "ชื่อ", name: name, widget: string }
+              - { label: "ป้าย (tag)", name: role, widget: string, default: "co-creator" }
+              - { label: "คำอธิบาย", name: description, widget: text }
+              - { label: "รูปโปรไฟล์", name: image, widget: image, required: false }
+              - { label: "ลิงก์ X (Twitter)", name: twitter, widget: string, required: false }
+              - { label: "ลิงก์ TikTok", name: tiktok, widget: string, required: false }
+              - { label: "ลิงก์ Facebook", name: facebook, widget: string, required: false }
+          - { label: "หัวข้อ Our Service", name: serviceSectionTitle, widget: string }
+          - { label: "รูปการ์ด งานกระดาษและสติกเกอร์", name: paperStickerImage, widget: image, required: false }
+          - { label: "รูปการ์ด งานอะคริลิกและวัสดุอื่นๆ", name: acrylicOtherImage, widget: image, required: false }
+          - { label: "หัวข้อ Our Character", name: characterSectionTitle, widget: string }
+          - label: "ตัวละคร"
+            name: characters
+            widget: list
+            label_singular: "ตัวละคร"
+            summary: "{{fields.name}}"
+            required: false
+            fields:
+              - { label: "ชื่อ", name: name, widget: string }
+              - { label: "รูป", name: image, widget: image, required: false }
+
+      - name: site
+        label: "ตั้งค่าเว็บ / ช่องทางติดต่อ"
+        file: src/content/site.json
+        fields:
+          - { label: "ปิดเว็บชั่วคราว (ทุกหน้าแสดงเป็น Coming Soon)", name: comingSoon, widget: boolean, default: true, hint: "เปิดสวิตช์ = คนทั่วไปเห็นแค่หน้า Coming Soon / ปิดสวิตช์ = เปิดเว็บเต็ม (หลัง Publish รอ 1-2 นาที) หลังบ้านเข้าได้ตามปกติเสมอ" }
+          - { label: "ข้อความหน้า Coming Soon", name: comingSoonTitle, widget: string, hint: "ชื่อร้านในข้อความจะถูกเน้นสีม่วงอัตโนมัติ" }
+          - { label: "ชื่อร้าน", name: brandName, widget: string }
+          - { label: "คำโปรย (ใต้ชื่อร้านที่ footer)", name: tagline, widget: string }
+          - { label: "โลโก้ (วงกลม สี่เหลี่ยมจัตุรัส)", name: logo, widget: image, required: false }
+          - { label: "ข้อความปุ่มมุมขวาบน", name: navButtonText, widget: string }
+          - { label: "ลิงก์ Discord", name: discordUrl, widget: string }
+          - { label: "ลิงก์ LINE OA", name: lineUrl, widget: string }
+          - { label: "ลิงก์ปุ่ม 'สั่งผลิตทันที'", name: orderUrl, widget: string, hint: "ปกติใส่ลิงก์ LINE OA" }
+          - { label: "ข้อความปุ่มสั่งผลิต", name: orderButtonText, widget: string }
+          - { label: "ข้อความปุ่มติดต่อแอดมิน", name: contactButtonText, widget: string }
+          - { label: "หัวข้อกล่องคำนวณราคา", name: calculatorTitle, widget: string }
+          - { label: "คำอธิบายกล่องคำนวณราคา", name: calculatorDescription, widget: text }
+          - { label: "ข้อความลิขสิทธิ์", name: copyright, widget: string }
+          - label: "โซเชียลมีเดีย (ปล่อยว่าง = ไม่แสดงไอคอน)"
+            name: socials
+            widget: object
+            fields:
+              - { label: "Facebook", name: facebook, widget: string, required: false }
+              - { label: "X (Twitter)", name: twitter, widget: string, required: false }
+              - { label: "TikTok", name: tiktok, widget: string, required: false }
+              - { label: "LINE", name: line, widget: string, required: false }
+              - { label: "อีเมล", name: email, widget: string, required: false }
+          - label: "หน้าช่องทางติดต่อ"
+            name: contact
+            widget: object
+            fields:
+              - { label: "แบนเนอร์ (แนะนำ 1920 x 480 px)", name: bannerImage, widget: image, required: false }
+              - { label: "หัวข้อ", name: title, widget: string }
+              - { label: "คำอธิบาย", name: description, widget: text }
+              - { label: "การ์ด Discord : หัวข้อ", name: discordTitle, widget: string }
+              - { label: "การ์ด Discord : คำอธิบาย", name: discordDescription, widget: text }
+              - { label: "การ์ด Discord : ข้อความปุ่ม", name: discordButtonText, widget: string }
+              - { label: "การ์ด Discord : รูป", name: discordImage, widget: image, required: false }
+              - { label: "การ์ด LINE : หัวข้อ", name: lineTitle, widget: string }
+              - { label: "การ์ด LINE : คำอธิบาย", name: lineDescription, widget: text }
+              - { label: "การ์ด LINE : ข้อความปุ่ม", name: lineButtonText, widget: string }
+              - { label: "การ์ด LINE : รูป", name: lineImage, widget: image, required: false }
+
+  # ---------- 2) บริการของเรา (รายการ + สร้างใหม่) ----------
+  - name: services
+    label: "บริการของเรา"
+    label_singular: "บริการ"
+    folder: src/content/services
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: slug
+    slug: "{{slug}}"
+    summary: "{{title}}  ·  {{type}}"
+    editor: { preview: false }
+    sortable_fields: ["order", "title", "category", "type"]
+    view_filters:
+      - { label: "แสดงบนเว็บ", field: visible, pattern: true }
+      - { label: "ซ่อนอยู่", field: visible, pattern: false }
+    view_groups:
+      - { label: "หมวดหมู่", field: category }
+      - { label: "ประเภทงาน", field: type }
+    fields:
+      - label: "ชื่อบริการ"
+        name: title
+        widget: string
+      - label: "ชื่อในลิงก์ (ภาษาอังกฤษ)"
+        name: slug
+        widget: string
+        pattern: ["^[a-z0-9]+(-[a-z0-9]+)*$", "ใช้ได้เฉพาะ a-z, 0-9 และขีดกลาง เช่น acrylic-keychain"]
+        hint: "จะกลายเป็นลิงก์ /services/ชื่อนี้/ ตั้งแล้วไม่ควรเปลี่ยนภายหลัง"
+      - label: "หมวดหมู่"
+        name: category
+        widget: select
+        options:
+          - { label: "งานกระดาษ", value: paper }
+          - { label: "งานสติกเกอร์", value: sticker }
+          - { label: "งานอะคริลิก", value: acrylic }
+          - { label: "งานวัสดุอื่นๆ", value: other }
+      - label: "ประเภทงาน (หัวข้อกลุ่มในหน้ารวมบริการ)"
+        name: type
+        widget: string
+        hint: "เช่น งานปริ้นเล่ม, งานโปสเตอร์ บริการที่พิมพ์ชื่อเหมือนกันจะถูกจัดอยู่กลุ่มเดียวกัน"
+      - { label: "ลำดับ (เลขน้อยขึ้นก่อน)", name: order, widget: number, value_type: int, default: 100 }
+      - { label: "แสดงบนเว็บ", name: visible, widget: boolean, default: true }
+      - { label: "รูปการ์ดในหน้ารวมบริการ (สี่เหลี่ยมจัตุรัส)", name: cardImage, widget: image, required: false }
+      - { label: "ภาพประกอบหลัก (อัตราส่วนประมาณ 1024:540)", name: mainImage, widget: image, required: false }
+      - { label: "ภาพประกอบย่อย (สี่เหลี่ยมจัตุรัส สูงสุด 4 รูป)", name: thumbs, widget: list, field: { label: "รูป", name: image, widget: image }, max: 4, required: false }
+      - { label: "ไฟล์เทมเพลตให้ดาวน์โหลด (ไม่บังคับ)", name: templateUrl, widget: file, required: false }
+      - { label: "รูปตารางราคา (แนะนำ 1962 x 1080 px, png/jpg)", name: priceTableImage, widget: image, required: false }
+      - { label: "รูปข้างกล่องคำนวณราคา (16:9)", name: sideImage, widget: image, required: false }
+      - { label: "ป้ายช่อง 'ขนาด' ในเครื่องคำนวณ", name: sizeLabel, widget: string, default: "ขนาด" }
+      - { label: "ตัวอย่างขนาดที่แนะนำให้ลูกค้าเลือก (ไม่บังคับ ลูกค้าพิมพ์เองได้)", name: sizes, widget: list, field: { label: "ขนาด", name: size, widget: string }, required: false }
+      - { label: "ป้ายช่อง 'จำนวนชิ้น'", name: qtyLabel, widget: string, default: "จำนวนชิ้น" }
+      - { label: "ป้ายช่อง 'ราคาตามตาราง'", name: priceLabel, widget: string, default: "ราคาตามตาราง" }
+      - label: "ตัวเลือกวัสดุ"
+        name: materialGroups
+        widget: list
+        label_singular: "กลุ่มวัสดุ"
+        summary: "{{fields.name}}"
+        required: false
+        fields: *option_group_fields
+      - label: "ตัวเลือกเสริม"
+        name: extraGroups
+        widget: list
+        label_singular: "กลุ่มตัวเลือกเสริม"
+        summary: "{{fields.name}}"
+        required: false
+        fields: *option_group_fields
+      - label: "ข้อกำหนด"
+        name: requirements
+        widget: list
+        label_singular: "หัวข้อ"
+        summary: "{{fields.heading}}"
+        required: false
+        fields:
+          - { label: "หัวข้อย่อย", name: heading, widget: string }
+          - { label: "รายละเอียด", name: body, widget: text }
