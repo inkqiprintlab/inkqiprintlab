@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import Socials from '../components/Socials.astro';
+import { site } from '../lib/data';
+
+const logo = site.logo && site.logo.trim();
+const title: string = (site as any).comingSoonTitle || `พบกับ ${site.brandName} เร็วๆ นี้`;
+// เน้นชื่อร้านด้วยสีม่วง
+const at = title.indexOf(site.brandName);
+const parts = at >= 0 ? [title.slice(0, at), site.brandName, title.slice(at + site.brandName.length)] : [title, '', ''];
+---
+
+<Base title="เร็วๆ นี้" bare noindex description={title}>
+  <section class="soon">
+    {logo && (
+      <div class="soon__logo" aria-hidden="true">
+        <img src={logo} alt="" />
+      </div>
+    )}
+    <h1 class="soon__title">
+      {parts[0]}{parts[1] && <span class="soon__brand">{parts[1]}</span>}{parts[2]}
+    </h1>
+    <Socials class="soon__socials" size={40} {...site.socials} discord={site.discordUrl} />
+    <p class="soon__copy">{site.copyright}</p>
+  </section>
+</Base>

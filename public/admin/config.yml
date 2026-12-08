@@ -89,6 +89,8 @@ collections:
         label: "ตั้งค่าเว็บ / ช่องทางติดต่อ"
         file: src/content/site.json
         fields:
+          - { label: "ปิดเว็บชั่วคราว (ทุกหน้าแสดงเป็น Coming Soon)", name: comingSoon, widget: boolean, default: true, hint: "เปิดสวิตช์ = คนทั่วไปเห็นแค่หน้า Coming Soon / ปิดสวิตช์ = เปิดเว็บเต็ม (หลัง Publish รอ 1-2 นาที) หลังบ้านเข้าได้ตามปกติเสมอ" }
+          - { label: "ข้อความหน้า Coming Soon", name: comingSoonTitle, widget: string, hint: "ชื่อร้านในข้อความจะถูกเน้นสีม่วงอัตโนมัติ" }
           - { label: "ชื่อร้าน", name: brandName, widget: string }
           - { label: "คำโปรย (ใต้ชื่อร้านที่ footer)", name: tagline, widget: string }
           - { label: "โลโก้ (วงกลม สี่เหลี่ยมจัตุรัส)", name: logo, widget: image, required: false }

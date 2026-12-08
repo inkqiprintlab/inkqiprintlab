@@ -6,15 +6,17 @@ interface Props {
   twitter?: string;
   tiktok?: string;
   line?: string;
+  discord?: string;
   email?: string;
   class?: string;
 }
-const { size = 24, facebook, twitter, tiktok, line, email, class: cls = '' } = Astro.props;
+const { size = 24, facebook, twitter, tiktok, line, discord, email, class: cls = '' } = Astro.props;
 const items = [
   { icon: 'facebook', href: facebook, label: 'Facebook' },
   { icon: 'twitter', href: twitter, label: 'X (Twitter)' },
   { icon: 'tiktok', href: tiktok, label: 'TikTok' },
   { icon: 'line', href: line, label: 'LINE' },
+  { icon: 'discord', href: discord, label: 'Discord' },
   { icon: 'email', href: email ? `mailto:${email}` : '', label: 'อีเมล' },
 ].filter((i) => i.href && i.href.trim());
 ---

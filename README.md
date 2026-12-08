@@ -53,3 +53,11 @@ npm run cms          # (อีกหน้าต่าง) ทดสอบหล
 - `src/pages` : หน้าเว็บ  `src/components` : ส่วนประกอบ  `src/styles/global.css` : สไตล์/สีจาก Figma
 - `public/admin` : หลังบ้าน (`config.yml` กำหนดฟอร์ม, `admin.css` ธีมม่วง)
 - `public/icons` : ไอคอนที่คุณเตรียมไว้ (ใช้เป็น mask จึงเปลี่ยนสีได้ด้วย CSS)
+
+## โหมด Coming Soon (ปิดเว็บชั่วคราว)
+
+- ค่าอยู่ที่ `comingSoon` ใน `src/content/site.json` (หลังบ้าน: ตั้งค่าเว็บ → "ปิดเว็บชั่วคราว")
+- `true` = ทุก URL แสดง `coming-soon.html` (ยกเว้น `/admin/`), ใส่ noindex ให้ Google ไม่เก็บ
+- `false` = เปิดเว็บเต็มตามปกติ
+- ข้อความและไอคอนโซเชียลในหน้า Coming Soon มาจาก `site.json` (ข้อความ, socials, discordUrl, lineUrl)
+- ทำงานผ่าน `scripts/post-build.mjs` ซึ่งรันต่อจาก `astro build`

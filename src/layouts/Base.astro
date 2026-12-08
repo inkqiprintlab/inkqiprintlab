@@ -8,8 +8,11 @@ interface Props {
   title?: string;
   description?: string;
   current?: 'home' | 'services' | 'contact';
+  /** หน้าแบบไม่มีเมนู/ฟุตเตอร์ (ใช้กับ Coming Soon) */
+  bare?: boolean;
+  noindex?: boolean;
 }
-const { title, description = site.tagline, current } = Astro.props;
+const { title, description = site.tagline, current, bare = false, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.brandName}` : `${site.brandName} - ${site.tagline}`;
 ---
 
@@ -23,15 +26,16 @@ const fullTitle = title ? `${title} | ${site.brandName}` : `${site.brandName} - 
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href="/fonts/noto-sans-thai-thai-500-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/noto-sans-thai-thai-600-normal.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <Nav current={current} />
+    {!bare && <Nav current={current} />}
     <main>
       <slot />
     </main>
-    <Footer />
+    {!bare && <Footer />}
   </body>
 </html>
